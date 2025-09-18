@@ -117,7 +117,7 @@ export default function TestimonialsSection() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
             >
-              <div className="inline-block px-4 py-1.5 rounded-full border border-purple-100 bg-white text-primary text-sm font-medium mb-5">
+              <div className="inline-block px-4 py-1.5 rounded-full border border-purple-100 bg-white text-[#5c0c99] text-sm font-medium mb-5">
                 Reviews
               </div>
               <h2 className="text-[1.75rem] leading-[1.15] font-bold text-gray-900 mb-4">
@@ -128,7 +128,7 @@ export default function TestimonialsSection() {
               </p>
 
               <Button
-                onClick={() => router.push("/app/register")}
+                onClick={() => router.push("/download")}
                 className="hidden sm:flex items-center gap-2 px-8 py-6 text-white text-lg font-semibold rounded-lg bg-[#5c0c99] hover:bg-purple-700 transition-colors"
               >
                 Join Our Community
@@ -206,7 +206,7 @@ export default function TestimonialsSection() {
 
               <div className="mt-10 flex justify-center sm:hidden">
                 <Button
-                  onClick={() => router.push("/app/register")}
+                  onClick={() => router.push("/download")}
                   className="flex items-center gap-2 px-8 py-6 text-white text-lg font-semibold rounded-lg bg-[#5c0c99] hover:bg-purple-700 transition-colors"
                 >
                   Join These Success Stories

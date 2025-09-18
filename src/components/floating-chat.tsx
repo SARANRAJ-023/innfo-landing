@@ -1,77 +1,75 @@
-"use client";
+"use client"
 
-import React, { useState, useCallback, useEffect, useRef } from "react";
-import { Button } from "./ui/button";
-import Image from "next/image";
-import ChatIcon from "@/assets/login-below/Chat-icon-Qualifit.png";
-import LoginChatCard from "./login-chat-card";
-import { AnimatePresence, motion } from "framer-motion";
+import React, { useState, useCallback, useEffect, useRef } from "react"
+import { Button } from "./ui/button"
+import Image from "next/image"
+import ChatIcon from "@/assets/login-below/Chat-icon-Qualifit.png"
+import LoginChatCard from "./login-chat-card"
+import { AnimatePresence, motion } from "framer-motion"
 
 const FloatingChat = () => {
-  const [isChatOpen, setIsChatOpen] = useState(false);
-  const chatRef = useRef<HTMLDivElement>(null);
+  const [isChatOpen, setIsChatOpen] = useState(false)
+  const chatRef = useRef<HTMLDivElement>(null)
 
   const toggleChat = useCallback(() => {
-    setIsChatOpen((prev) => !prev);
-  }, []);
+    setIsChatOpen((prev) => !prev)
+  }, [])
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (chatRef.current && !chatRef.current.contains(event.target as Node)) {
-        setIsChatOpen(false);
+        setIsChatOpen(false)
       }
-    };
+    }
 
     if (isChatOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("mousedown", handleClickOutside)
     }
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isChatOpen]);
+    return () => document.removeEventListener("mousedown", handleClickOutside)
+  }, [isChatOpen])
 
   return (
     <>
-      <AnimatePresence initial={false}>
-        {!isChatOpen && (
-          <motion.div
-            key="chat-toggle"
-            initial={{ opacity: 0, scale: 0.85, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 8 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed z-50 print:hidden"
-            style={{ bottom: 46, right: 20 }}
-            aria-live="polite"
+      {/* Chat Toggle Button */}
+      {!isChatOpen && (
+        <motion.div
+          key="chat-toggle"
+          initial={{ opacity: 0, scale: 0.85, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.9, y: 8 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          aria-live="polite"
+        >
+          <Button
+            size="icon"
+            className="w-14 h-14 rounded-full shadow-lg hover:shadow-xl transition-all"
+            onClick={toggleChat}
+            aria-label="Open Innfo Assistant chat"
           >
-            <Button
-              id="movable-chat-button"
-              // variant="outline"
-              size="icon"
-              className="w-14 h-14 rounded-full shadow-lg hover:shadow-xl transition-shadow"
-              onClick={toggleChat}
-              aria-label="Open Innfo Assistant chat"
-            >
-              <Image
-                src={ChatIcon || "/placeholder.svg"}
-                alt="Innfo Assistant"
-                width={60}
-                height={60}
-                className="w-14 h-14"
-                priority
-              />
-            </Button>
-            {/* <div className="mt-2 text-xs text-muted-foreground text-center">
-              Need help?
-            </div> */}
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <Image
+              src={ChatIcon || "/placeholder.svg"}
+              alt="Innfo Assistant"
+              width={60}
+              height={60}
+              className="w-14 h-14"
+              priority
+            />
+          </Button>
+        </motion.div>
+      )}
 
+      {/* Chat Panel */}
       <AnimatePresence>
         {isChatOpen && (
           <motion.div
             key="chat-panel"
             ref={chatRef}
-            className="fixed right-4 bottom-11 z-50 w-full max-w-[350px] md:max-w-sm lg:max-w-md sm:right-4"
+            className="
+              fixed bottom-20 right-2 
+              w-[90vw] sm:w-full sm:max-w-[350px] 
+              md:max-w-sm lg:max-w-md 
+              z-50
+            "
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -83,7 +81,7 @@ const FloatingChat = () => {
         )}
       </AnimatePresence>
     </>
-  );
-};
+  )
+}
 
-export default FloatingChat;
+export default FloatingChat

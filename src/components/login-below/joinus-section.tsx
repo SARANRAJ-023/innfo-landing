@@ -48,7 +48,7 @@ export default function JoinUsSection() {
                   <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
                 </Button>
                 <Button
-                  onClick={() => router.push("/app/register")}
+                  onClick={() => router.push("/download")}
                   className="mx-auto md:mx-0 flex items-center gap-2 px-8 py-8 text-black text-lg font-semibold rounded-lg transition-colors bg-white hover:bg-gray-200"
                 >
                   Start as Owner

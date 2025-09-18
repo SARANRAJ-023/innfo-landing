@@ -32,7 +32,7 @@ export default function OldWayNewWay() {
   };
 
   return (
-    <section className="py-12 md:py-16 bg-white">
+    <section className="py-12 md:py-16 bg-white" id="why-innfo">
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -158,7 +158,7 @@ export default function OldWayNewWay() {
           <div className="flex flex-col items-center space-y-2 sm:space-y-3 mt-4">
             <Button
               onClick={() => {
-                router.push("/app/register");
+                router.push("/download");
               }}
               className="flex items-center gap-2 px-8 py-6 text-white text-lg font-semibold rounded-lg transition-colors bg-[#52018E] hover:bg-[#41106a]"
             >

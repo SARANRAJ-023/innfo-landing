@@ -57,7 +57,7 @@ export default function FeaturesSection() {
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen" id="features">
       {/* Header */}
       <div className="text-center py-16">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#5c0c99] to-[#5c0c99]/90 bg-clip-text text-transparent mb-2">

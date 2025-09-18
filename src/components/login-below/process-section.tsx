@@ -1,88 +1,232 @@
-'use client'
+"use client"
 
-import { LightbulbIcon, FileTextIcon, PenSquareIcon, Users } from 'lucide-react'
-import Image from 'next/image'
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-} from "@/components/ui/accordion"
-import { CustomAccordionTrigger } from "@/components/ui/custom-accordion-trigger"
-import Hiringprocess from "@/assets/companies/Hiring-Process.webp"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import Header from "@/components/landing-page/header"
+import LandingPageFooter from "@/components/landing-page/landing-page-footer"
+import FAQSection from "@/components/landing-page/faq-section"
+import Testimonials from "@/components/landing-page/testimonials"
+import { useRouter } from "next/navigation"
 
-const processSteps = [
-  {
-    icon: LightbulbIcon,
-    title: 'Enhance Your Talent Acquisition',
-    description: 'Utilize our AI-driven platform to identify the best candidates effortlessly, saving time and resources.'
-  },
-  {
-    icon: FileTextIcon,
-    title: 'Automate Resume Screening',
-    description: 'Quickly filter through resumes and shortlist candidates based on your specified criteria, ensuring you focus on the right talent.'
-  },
-  {
-    icon: PenSquareIcon,
-    title: 'Seamless Interview Management',
-    description: 'Schedule and conduct interviews effortlessly while utilizing our AI tools to evaluate candidates and track their performance.'
-  },
-  {
-    icon: Users,
-    title: 'Collaborative Hiring Decisions',
-    description: 'Facilitate team collaboration for faster and more informed hiring decisions.'
-  }
+const steps = [
+    {
+        step: "STEP 1",
+        title: "Sign Up",
+        description:
+            "Complete a quick application form to join the program. Approval is usually swift and open to marketers, creators, and agencies.",
+    },
+    {
+        step: "STEP 2",
+        title: "Access Your Dashboard",
+        description:
+            "Get a unique affiliate link and access detailed tracking and marketing assets to promote AdalyzeAI effectively.",
+    },
+    {
+        step: "STEP 3",
+        title: "Start Promoting",
+        description:
+            "Share your link across YouTube, Twitter, TikTok, blogs, or email. Creative assets and guides provided.",
+    },
+    {
+        step: "STEP 4",
+        title: "Earn & Track Commissions",
+        description:
+            "Earn recurring commission on every qualifying sale for up to 12 months. Track clicks, conversions, and payouts in your dashboard.",
+    },
 ]
 
-export function ProcessSection() {
-  return (
-    <section className="py-16 md:py-22 bg-white">
-      <div className="container px-4 md:px-6 mx-auto max-w-6xl">
-        <h2 className="text-4xl md:text-5xl font-bold mb-14 text-gray-900 leading-tight tracking-tight text-center">
-          Why Qualifit?
-        </h2>
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start justify-center">
-          <div className="max-w-xl mx-auto lg:mx-0">
-            <Accordion type="single" collapsible className="w-full space-y-4">
-              {processSteps.map((step, index) => (
-                <AccordionItem 
-                  key={index} 
-                  value={`item-${index}`} 
-                  className="border rounded-lg overflow-hidden transition-all duration-300 ease-in-out"
-                >
-                  <CustomAccordionTrigger className="w-full text-left hover:no-underline focus:outline-none group">
-                    <div className="flex items-center w-full p-4 bg-white transition-colors duration-300">
-                      <div className="w-12 h-12 bg-violet-100 rounded-lg flex items-center justify-center flex-shrink-0 mr-5">
-                        <step.icon className="w-6 h-6 text-violet-600" />
-                      </div>
-                      <h3 className="text-xl font-semibold text-gray-900 group-data-[state=open]:text-violet-600 transition-colors duration-300 flex-grow">
-                        {step.title}
-                      </h3>
-                    </div>
-                  </CustomAccordionTrigger>
-                  <AccordionContent className="px-6 pb-6 pt-2">
-                    <p className="text-gray-600 leading-relaxed pl-[4.25rem]">
-                      {step.description}
-                    </p>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
-          <div className="relative lg:justify-self-end lg:max-w-[580px]">
-            <div className="bg-gradient-to-br from-pink-200 via-violet-200 to-violet-300 rounded-3xl p-5 md:p-8">
-              <Image
-                src={Hiringprocess}
-                alt="Platform Interface"
-                width={600}
-                height={450}
-                className="rounded-2xl shadow-lg w-full h-auto object-cover"
-                priority
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
+export default function AffiliatePage() {
+    const router = useRouter()
 
+
+    return (
+        <div className="min-h-screen ">
+            {/* Header */}
+            <Header />
+
+            {/* Hero Section */}
+            <section className="py-10 mt-28 px-4 text-center">
+                <div className="max-w-4xl mx-auto">
+                    <h1 className="text-5xl font-bold mb-6">Join the AdalyzeAI Affiliate Program</h1>
+                    <p className="text-xl text-muted-foreground mb-8">
+                        Earn up to 30% commission by helping users discover next-generation AI marketing tools.
+                        Promote cutting-edge AI solutions for marketers, agencies, and business owners.
+                    </p>
+                    <Button
+                        onClick={() => router.push("/register")}
+                        size="lg" className=" text-black px-8 py-3">
+                        Apply Now
+                    </Button>
+                </div>
+            </section>
+
+            {/* How to Get Started */}
+            <section className="py-8  px-4  text-black">
+                <div className="max-w-6xl mx-auto">
+                    <h2 className="text-4xl font-bold text-center mb-12">How to Get Started</h2>
+
+                    <div className="grid md:grid-cols-4 gap-8">
+                        {steps.map((item, idx) => (
+                            <Card
+                                key={idx}
+                                className="bg-white border border-[#2b2b2b] rounded-xl shadow-md relative"
+                            >
+                                <CardContent className="p-8 text-center">
+                                    {/* Badge */}
+                                    <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                                        <span className="bg-primary text-black text-sm font-semibold px-5 py-1 rounded-full shadow-md">
+                                            {item.step}
+                                        </span>
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-3">{item.title}</h3>
+                                    <p className="text-gray-300">{item.description}</p>
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+
+                    {/* Apply button under steps */}
+                    <div className="text-center mt-10">
+                        <Button onClick={() => router.push("/register")} className=" text-black px-8 py-3 rounded-xl shadow-md">
+                            Apply Now
+                        </Button>
+                    </div>
+                </div>
+            </section>
+
+
+            <Testimonials />
+
+            {/* About AdalyzeAI Affiliate Program */}
+            <section className="py-16 px-4 ">
+                <div className="max-w-6xl mx-auto">
+                    <h2 className="text-4xl font-bold text-center mb-12 text-black">
+                        Program Benefits & Features
+                    </h2>
+
+                    <div className="grid md:grid-cols-2 gap-8">
+                        <Card className="bg-white border border-[#2b2b2b] rounded-xl shadow-md">
+                            <CardContent className="p-6">
+                                <div className="flex items-start gap-4">
+                                    <div className="bg-green-900/30 p-3 rounded-full">
+                                        <div className="w-6 h-6 bg-green-500 rounded-full"></div>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-xl font-semibold mb-2 text-black">
+                                            Commission Rate
+                                        </h3>
+                                        <p className="text-gray-400">
+                                            Earn up to 30% recurring commission per sale for the first 12
+                                            months. High-value commissions on premium AI marketing tools.
+                                        </p>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+
+                        <Card className="bg-white border border-[#2b2b2b] rounded-xl shadow-md">
+                            <CardContent className="p-6">
+                                <div className="flex items-start gap-4">
+                                    <div className="bg-blue-900/30 p-3 rounded-full">
+                                        <div className="w-6 h-6 bg-blue-500 rounded-full"></div>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-xl font-semibold mb-2 text-black">
+                                            Cookie Duration
+                                        </h3>
+                                        <p className="text-gray-400">
+                                            60-day referral cookie life. Earn on sales made up to two months
+                                            after the initial click.
+                                        </p>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+
+                        <Card className="bg-white border border-[#2b2b2b] rounded-xl shadow-md">
+                            <CardContent className="p-6">
+                                <div className="flex items-start gap-4">
+                                    <div className="bg-purple-900/30 p-3 rounded-full">
+                                        <div className="w-6 h-6 bg-purple-500 rounded-full"></div>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-xl font-semibold mb-2 text-black">
+                                            Marketing Assets
+                                        </h3>
+                                        <p className="text-gray-400">
+                                            Access banners, social media templates, email templates, and
+                                            comprehensive guides in your affiliate dashboard to maximize
+                                            conversions.
+                                        </p>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+
+                        <Card className="bg-white border border-[#2b2b2b] rounded-xl shadow-md">
+                            <CardContent className="p-6">
+                                <div className="flex items-start gap-4">
+                                    <div className="bg-orange-900/30 p-3 rounded-full">
+                                        <div className="w-6 h-6 bg-orange-500 rounded-full"></div>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-xl font-semibold mb-2 text-black">
+                                            Payment Terms
+                                        </h3>
+                                        <p className="text-gray-400">
+                                            Monthly payouts processed by the 15th. Minimum $50 payout via
+                                            PayPal or bank transfer. Track earnings in real-time.
+                                        </p>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+
+                        <Card className="bg-white border border-[#2b2b2b] rounded-xl shadow-md">
+                            <CardContent className="p-6">
+                                <div className="flex items-start gap-4">
+                                    <div className="bg-teal-900/30 p-3 rounded-full">
+                                        <div className="w-6 h-6 bg-teal-500 rounded-full"></div>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-xl font-semibold mb-2 text-black">
+                                            Support & Training
+                                        </h3>
+                                        <p className="text-gray-400">
+                                            Dedicated affiliate support team, regular strategy updates, and
+                                            comprehensive onboarding to help you succeed.
+                                        </p>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+
+                        <Card className="bg-white border border-[#2b2b2b] rounded-xl shadow-md">
+                            <CardContent className="p-6">
+                                <div className="flex items-start gap-4">
+                                    <div className="bg-indigo-900/30 p-3 rounded-full">
+                                        <div className="w-6 h-6 bg-indigo-500 rounded-full"></div>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-xl font-semibold mb-2 text-black">
+                                            Program Restrictions
+                                        </h3>
+                                        <p className="text-gray-400">
+                                            Paid advertising campaigns on search engines, social media
+                                            platforms, or similar channels are prohibited for affiliate
+                                            links. Organic promotion only.
+                                        </p>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </div>
+                </div>
+            </section>
+
+
+            <FAQSection />
+            <LandingPageFooter />
+        </div>
+    )
+}
