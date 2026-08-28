@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import pic from "@/assets/phone-mockup.png"
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, CalendarCheck, CreditCard, Home, MapPin, ToolCase, User } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 export default function SocialProofSection() {
@@ -87,37 +87,40 @@ export default function SocialProofSection() {
             </motion.p>
           </div>
 
-          {/* Stats */}
+
+          {/* Stats / Features Cards */}
           <motion.div
             initial={{ x: -100, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: false, amount: 0.5 }}
-            className="grid grid-cols-2 lg:grid-cols-2 gap-6">
-            <div>
-              <div className="text-2xl font-bold">{pgCount.toLocaleString()}+</div>
-              <div className="text-sm text-gray-700">PGs Managed</div>
-            </div>
-            <div>
-              <div className="text-2xl font-bold">{ownerCount.toLocaleString()}+</div>
-              <div className="text-sm text-gray-700">PG Owners Onboarded</div>
-            </div>
-            <div>
-              <div className="text-2xl font-bold">{bookingCount.toLocaleString()}+</div>
-              <div className="text-sm text-gray-700">Bookings Processed</div>
-            </div>
-            <div>
-              <div className="text-2xl font-bold">{cityCount}+</div>
-              <div className="text-sm text-gray-700">Cities Covered</div>
-            </div>
+            className="grid grid-cols-1 sm:grid-cols-2 gap-6"
+          >
+            {[
+              { title: "Smart PG Dashboard", subtitle: "Centralized Control", icon: Home, bgColor: "bg-purple-100 text-purple-600" },
+              { title: "Automated Rent Collection", subtitle: "Seamless Payments", icon: CreditCard, bgColor: "bg-blue-100 text-blue-600" },
+              { title: "Tenant Management System", subtitle: "Profile & Stay Info", icon: User, bgColor: "bg-green-100 text-green-600" },
+              { title: "Maintenance & Complaints", subtitle: "Stay on Top of Issues", icon: ToolCase, bgColor: "bg-yellow-100 text-yellow-600" },
+            ].map((feature, index) => (
+              <div key={index} className="flex items-center bg-gray-50 p-4 rounded-xl shadow hover:shadow-xl transition">
+                <div className={`flex-shrink-0 w-12 h-12 ${feature.bgColor} rounded-full flex items-center justify-center mr-4`}>
+                  <feature.icon className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="text-lg font-bold text-gray-800">{feature.title}</div>
+                  <div className="text-sm text-gray-500">{feature.subtitle}</div>
+                </div>
+              </div>
+            ))}
           </motion.div>
+
 
           {/* CTA Button */}
           <div>
             <Link href={"/download"}>
               <Button
                 size="lg"
-                className="hidden sm:flex items-center gap-2 px-8 py-6 text-white text-lg font-semibold rounded-lg bg-[#5c0c99] hover:bg-purple-700 transition-colors"
+                className="hidden sm:flex items-center gap-2 px-8 py-6 text-white text-lg font-semibold rounded-lg cursor-pointer  bg-[#5c0c99] hover:bg-purple-700 transition-colors"
               >
                 Get Started with Innfo <ArrowRight />
               </Button>

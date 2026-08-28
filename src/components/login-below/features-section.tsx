@@ -11,50 +11,62 @@ import MovieBuddies from "@/assets/movie-buddies.png";
 export default function FeaturesSection() {
   const features = [
     {
-      title: "Smart PG Dashboard",
-      subtitle: "Centralized Control",
+      title: "Smooth Guest Experience",
+      subtitle: "Hassle-Free Onboarding",
       description:
-        "Innfo’s intuitive dashboard offers a centralized view of your PG operations, from occupancy and payments to complaints and updates.",
-      points: ["Live Occupancy Overview", "Quick Actions", "Insightful Analytics"],
+        "Guests register via QR-based PWA, view bills, food plans, rules and property details anytime.",
+      points: ["QR Onboarding", "Instant Approval", "Guest Portal"],
       imageSrc: SmartSuggest,
-      imageAlt: "PG Dashboard",
+      imageAlt: "Guest Onboarding",
       gradient: "from-[#5c0c99] to-[#5c0c99]",
       textcolor: "text-[#5c0c99]",
     },
     {
-      title: "Automated Rent Collection",
-      subtitle: "Seamless Payments",
+      title: "Simplified Rent & Payments",
+      subtitle: "Transparent Billing",
       description:
-        "Say goodbye to manual rent tracking. Innfo automates rent reminders, collects payments, and keeps logs for each tenant.",
-      points: ["Auto Reminders", "Online Payment Gateway", "Monthly Reports"],
+        "Auto-calculate rent with EB, food plans and extras — keep payments accurate and confusion-free.",
+      points: ["Auto Rent", "Itemized Bills", "Easy Records"],
       imageSrc: WatchList,
-      imageAlt: "Rent Collection",
+      imageAlt: "Rent and Payments",
       gradient: "from-[#5c0c99] to-[#5c0c99]",
       textcolor: "text-[#5c0c99]",
     },
     {
-      title: "Tenant Management System",
-      subtitle: "Profile & Stay Info",
+      title: "Stay on Top of Issues",
+      subtitle: "Fast Service Resolution",
       description:
-        "Efficiently handle tenant onboarding, document verification, and keep track of room allocations and tenure details.",
-      points: ["Digital Onboarding", "Room Allotment", "ID Verification & Records"],
+        "Guests raise service requests via PWA, admins assign instantly and track until closure.",
+      points: ["Quick Raise", "Live Updates", "Fast Closure"],
       imageSrc: WatchRoom,
-      imageAlt: "Tenant Management",
+      imageAlt: "Service Requests",
       gradient: "from-[#5c0c99] to-[#5c0c99]",
       textcolor: "text-[#5c0c99]",
     },
     {
-      title: "Maintenance & Complaints",
-      subtitle: "Stay on Top of Issues",
+      title: "Smarter Property Management",
+      subtitle: "Manage with Ease",
       description:
-        "Tenants can raise complaints and maintenance requests directly through the app, ensuring nothing gets missed.",
-      points: ["Real-Time Notifications", "Track Status", "Assign Staff Instantly"],
+        "Manage multiple properties, rooms and beds with full booking history, occupancy and availability view.",
+      points: ["Multi-Building", "Room Control", "Bed Tracking"],
       imageSrc: MovieBuddies,
-      imageAlt: "Maintenance System",
+      imageAlt: "Property Management",
+      gradient: "from-[#5c0c99] to-[#5c0c99]",
+      textcolor: "text-[#5c0c99]",
+    },
+    {
+      title: "Insights That Matter",
+      subtitle: "Data-Driven Decisions",
+      description:
+        "Get clear dashboards for occupancy, revenue, expenses and service requests to run operations smarter.",
+      points: ["Occupancy View", "Expense Trends", "Export Reports"],
+      imageSrc: SmartSuggest,
+      imageAlt: "Smart Dashboards",
       gradient: "from-[#5c0c99] to-[#5c0c99]",
       textcolor: "text-[#5c0c99]",
     },
   ];
+
 
   return (
     <div className="min-h-screen" id="features">

@@ -79,7 +79,7 @@ export default function InnfoPromoSection() {
               {/* Google Play */}
               <button
                 onClick={() => router.push("/download")}
-                className="bg-black hover:bg-black/90 transition-colors h-14 px-6 rounded-lg"
+                className="bg-black hover:bg-black/90 transition-colors h-14 px-6 rounded-lg cursor-pointer"
                 aria-label="Download from Google Play"
               >
                 <div className="flex items-center gap-3">
@@ -103,7 +103,7 @@ export default function InnfoPromoSection() {
               {/* App Store */}
               <button
                 onClick={() => router.push("/download")}
-                className="bg-black hover:bg-black/90 transition-colors h-14 px-6 rounded-lg"
+                className="bg-black hover:bg-black/90 transition-colors h-14 px-6 rounded-lg cursor-pointer"
                 aria-label="Download from App Store"
               >
                 <div className="flex items-center gap-3">

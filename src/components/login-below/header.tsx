@@ -109,7 +109,7 @@ export default function Header() {
                 key={item.name}
                 href={item.href}
                 onClick={(e) => handleSmoothScroll(e, item.href)}
-                className="text-gray-700 hover:text-[#5c0c99] transition-colors duration-200 font-medium text-sm xl:text-base py-2 whitespace-nowrap"
+                className="text-gray-700 hover:text-[#5c0c99] transition-colors duration-200 font-semibold text-sm xl:text-base py-2 whitespace-nowrap"
               >
                 {item.name}
               </Link>
@@ -120,7 +120,7 @@ export default function Header() {
           <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
             <Button
               onClick={() => router.push("/download")}
-              className="bg-[#5c0c99] hover:bg-[#5c0c99]/90 text-white px-6 xl:px-8 py-2.5 rounded-lg text-sm xl:text-base font-medium transition-all duration-200 shadow-lg hover:shadow-xl flex items-center gap-2"
+              className="bg-[#5c0c99] hover:bg-[#5c0c99]/90 text-white cursor-pointer px-6 xl:px-8 py-2.5 rounded-lg text-sm xl:text-base font-medium transition-all duration-200 shadow-lg hover:shadow-xl flex items-center gap-2"
             >
               <Download className="w-4 h-4 xl:w-5 xl:h-5" />
               Download

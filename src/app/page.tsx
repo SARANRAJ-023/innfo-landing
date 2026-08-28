@@ -3,50 +3,23 @@
 import { useCallback, useEffect, useState, useRef } from "react";
 import dynamic from "next/dynamic";
 import { ChevronUp } from "lucide-react";
-import FeaturesSection from "@/components/login-below/features-section";
-import WorkflowSection from "@/components/login-below/workflow";
-import SuggestoPromoSection from "@/components/login-below/ebook-promo-section";
-import { PricingSection } from "@/components/login-below/pricing-section";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import ChatIcon from "@/assets/login-below/Chat-icon-Qualifit.png";
-import LoginChatCard from "@/components/login-chat-card";
+import ChatIcon from "@/assets/Chat-icon-Qualifit.png";
 
-const LandingPageHeader = dynamic(
-  () => import("@/components/login-below/landing-header-section"),
-  { ssr: false }
-);
-const SocialProofSection = dynamic(
-  () => import("@/components/login-below/social-proof-section"),
-  { ssr: false }
-);
-const OldWayNewWay = dynamic(
-  () => import("@/components/login-below/oldway-newway"),
-  { ssr: false }
-);
-const TestimonialsSection = dynamic(
-  () => import("@/components/login-below/testimonials-section"),
-  { ssr: false }
-);
-const FAQSection = dynamic(
-  () => import("@/components/login-below/faq-section"),
-  { ssr: false }
-);
-const OfferPopUp = dynamic(() => import("@/components/offer-modal"), {
-  ssr: false,
-});
-const LandingPageFooter = dynamic(
-  () => import("@/components/login-below/landing-page-footer"),
-  { ssr: false }
-);
-const ROISection = dynamic(
-  () => import("@/components/login-below/roi-section"),
-  { ssr: false }
-);
-const CardSection = dynamic(
-  () => import("@/components/login-below/card-section"),
-  { ssr: false }
-);
+const LandingPageHeader = dynamic(() => import("@/components/login-below/landing-header-section"), { ssr: false })
+const SocialProofSection = dynamic(() => import("@/components/login-below/social-proof-section"), { ssr: false });
+const OldWayNewWay = dynamic(() => import("@/components/login-below/oldway-newway"), { ssr: false });
+const TestimonialsSection = dynamic(() => import("@/components/login-below/testimonials-section"), { ssr: false });
+const FAQSection = dynamic(() => import("@/components/login-below/faq-section"), { ssr: false });
+const LandingPageFooter = dynamic(() => import("@/components/login-below/landing-page-footer"), { ssr: false });
+const CardSection = dynamic(() => import("@/components/login-below/card-section"), { ssr: false });
+const FeaturesSection = dynamic(() => import("@/components/login-below/features-section"), { ssr: false });
+const WorkflowSection = dynamic(() => import("@/components/login-below/workflow"), { ssr: false });
+const SuggestoPromoSection = dynamic(() => import("@/components/login-below/ebook-promo-section"), { ssr: false });
+const PricingSection = dynamic(() => import("@/components/login-below/pricing-section"), { ssr: false });
+const LoginChatCard = dynamic(() => import("@/components/login-chat-card"), { ssr: false });
+const CounterSection = dynamic(() => import("@/components/login-below/CounterSection"), { ssr: false });
 
 const LandingPage = () => {
   const [showScrollToTop, setShowScrollToTop] = useState(false);
@@ -104,13 +77,6 @@ const LandingPage = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
-  useEffect(() => {
-    const hostname = window.location.hostname;
-    const subdomain = hostname.includes("qualifitai.com")
-      ? hostname.split(".")[0]
-      : "default";
-    setThemeClass(`theme-${subdomain}`);
-  }, []);
 
   useEffect(() => {
     const scrollToHash = () => {
@@ -132,14 +98,15 @@ const LandingPage = () => {
   }, []);
 
   return (
-    <div     className={`relative ${themeClass} min-h-screen overflow-x-hidden lg:overflow-x-visible`}>
+    <div className={`relative min-h-screen overflow-x-hidden lg:overflow-x-visible`}>
       <LandingPageHeader />
-      <CardSection />
       <SocialProofSection />
-      <OldWayNewWay />
+      <CardSection />
+      {/* <OldWayNewWay /> */}
       <FeaturesSection />
       <SuggestoPromoSection />
       <WorkflowSection />
+      <CounterSection />
       <PricingSection />
       <TestimonialsSection />
       <FAQSection />
@@ -208,7 +175,6 @@ const LandingPage = () => {
         </AnimatePresence>
       </div>
 
-      {showNewsletter && <OfferPopUp />}
     </div>
   );
 };

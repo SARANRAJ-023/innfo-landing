@@ -9,17 +9,24 @@ import Img04 from "@/assets/4.png";
 
 export default function Dashboard() {
   return (
-    <div
-      className="p-4 sm:p-8 min-h-screen bg-gradient-to-b from-purple-600 to-white"
-      style={{
-        background: "linear-gradient(to bottom, #5c0c99 0%, #ffffff 100%)",
-      }}
-    >
+    <div className="p-4 sm:p-8 bg-gradient-to-b from-[#5c0c99] to-[#9f5ad2]">
       <div className="max-w-7xl mx-auto">
+        {/* Title & Subtitle */}
+        {/* Title & Subtitle */}
+        <div className="text-center mb-10">
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
+            Who Benefits
+          </h2>
+          <p className="text-lg sm:text-xl text-purple-200 max-w-4xl mx-auto">
+            Innfo is built to simplify operations for every role—whether you’re an owner, admin, guest, or vendor. Each user gets tailored access to manage, book, or monitor with ease.
+          </p>
+        </div>
+
+
         {/* Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-12 mb-6 mt-6 sm:mt-10">
           {/* Owner Card */}
-          <Card className="p-5 sm:p-8 bg-white rounded-3xl shadow-sm transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-xl cursor-pointer">
+          <Card className="p-5 sm:p-8 bg-white rounded-3xl shadow-sm transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-xl">
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 text-center sm:text-left">
               <Image
                 src={Img01}

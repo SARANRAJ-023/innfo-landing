@@ -4,12 +4,12 @@ import { useState, useCallback, useEffect } from "react";
 import Image from "next/image";
 import { ArrowRight, ArrowLeft, Star } from 'lucide-react';
 import useEmblaCarousel from "embla-carousel-react";
-import women1 from "@/assets/login-below/women1.webp";
-import women2 from "@/assets/login-below/women2.webp";
-import Bhai from "@/assets/login-below/bhai.webp";
-import sanjay from "@/assets/login-below/sanjay.webp";
-import varma from "@/assets/login-below/varma.webp";
-import santhosh from "@/assets/login-below/santhosh.webp";
+import women1 from "@/assets/women1.webp";
+import women2 from "@/assets/women2.webp";
+import Bhai from "@/assets/bhai.webp";
+import sanjay from "@/assets/sanjay.webp";
+import varma from "@/assets/varma.webp";
+import santhosh from "@/assets/santhosh.webp";
 import { Button } from "../ui/button";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -56,54 +56,55 @@ export default function TestimonialsSection() {
 
   const testimonials = [
     {
-      name: "Lavanya",
-      role: "Student – B.Sc Nursing",
-      title: "Felt Like a Second Home",
+      name: "Sunshine PG",
+      role: "Ramesh Gupta – Delhi",
+      title: "Simplified Management",
       content:
-        "Clean rooms, safe environment, and quick announcements from management. I could see food plans and hostel rules via QR—super convenient!",
-      avatar: women1,
-    },
-    {
-      name: "Hemanth Varma",
-      role: "Intern – IT Company",
-      title: "Hassle-free Onboarding",
-      content:
-        "Digital agreement and quick onboarding made check-in effortless. Rent reminders kept me on track every month.",
-      avatar: varma,
-    },
-    {
-      name: "Santhosh",
-      role: "Graduate – MBA",
-      title: "Great Communication",
-      content:
-        "Any issues were raised through the app and resolved quickly. Visitor logs and security gave me peace of mind.",
-      avatar: santhosh,
-    },
-    {
-      name: "Sanjay Kumar",
-      role: "Software Developer (Remote)",
-      title: "Reliable for Remote Work",
-      content:
-        "Announcements, rent tracking, and Wi‑Fi details were always accessible. It made my stay organized and stress-free.",
+        "Innfo made running my PG easier than ever. I can track room occupancy, manage payments, and send announcements digitally—no more manual paperwork!",
       avatar: sanjay,
     },
     {
-      name: "Akila",
-      role: "NEET Aspirant",
-      title: "Focus-friendly Stay",
+      name: "Comfort Stay PG",
+      role: "Priya Sharma – Bangalore",
+      title: "Transparent Rent Collection",
       content:
-        "Clear rules, predictable food plans, and a calm environment helped me focus. Reviews also helped me choose confidently.",
+        "With Innfo, I get rent reminders and digital receipts for every tenant. It’s helped me maintain transparency and trust with residents.",
+      avatar: women1,
+    },
+    {
+      name: "Urban Nest PG",
+      role: "Vikram Varma – Hyderabad",
+      title: "Effortless Communication",
+      content:
+        "Instant announcements and notifications for residents mean I spend less time chasing information. Everything is organized and professional.",
+      avatar: varma,
+    },
+    {
+      name: "Serenity PG",
+      role: "Anita Reddy – Chennai",
+      title: "Better Decision Making",
+      content:
+        "Innfo’s analytics on occupancy and payments help me make informed decisions about pricing and room availability. It’s a game-changer.",
       avatar: women2,
     },
     {
-      name: "Ibrahim",
-      role: "Freelance Designer",
-      title: "Transparent & Affordable",
+      name: "Cozy Corner PG",
+      role: "Karthik – Pune",
+      title: "Hassle-free Onboarding",
       content:
-        "I loved the transparency—no hidden charges, digital receipts for rent, and easy communication with admins.",
+        "Digital agreements and onboarding through the app mean new residents move in smoothly. Less paperwork, fewer delays, and happy tenants.",
       avatar: Bhai,
     },
+    {
+      name: "Royal Residency PG",
+      role: "Sanjay Kumar – Mumbai",
+      title: "Trusted & Reliable",
+      content:
+        "I no longer worry about missed payments or miscommunication. Innfo keeps everything transparent, organized, and easily accessible.",
+      avatar: santhosh,
+    },
   ];
+
 
   return (
     <section className="py-16 bg-gray-100">
@@ -117,7 +118,7 @@ export default function TestimonialsSection() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
             >
-              <div className="inline-block px-4 py-1.5 rounded-full border border-purple-100 bg-white text-[#5c0c99] text-sm font-medium mb-5">
+              <div className="inline-block bg-[#5c0c99]/10 text-[#5c0c99] px-4 py-1 rounded-full text-sm font-medium mb-6">
                 Reviews
               </div>
               <h2 className="text-[1.75rem] leading-[1.15] font-bold text-gray-900 mb-4">
@@ -129,16 +130,16 @@ export default function TestimonialsSection() {
 
               <Button
                 onClick={() => router.push("/download")}
-                className="hidden sm:flex items-center gap-2 px-8 py-6 text-white text-lg font-semibold rounded-lg bg-[#5c0c99] hover:bg-purple-700 transition-colors"
+                className="hidden sm:flex items-center gap-2 px-8 py-6 text-white text-lg font-semibold rounded-lg bg-[#5c0c99] hover:bg-purple-700 transition-colors cursor-pointer"
               >
-                Join Our Community
+                Download App
                 <ArrowRight className="h-5 w-5" />
               </Button>
 
-              <div className="flex gap-3 mt-10">
+              <div className="flex gap-3 mt-10 ">
                 <button
                   onClick={scrollPrev}
-                  className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm hover:shadow-md transition-all disabled:opacity-40"
+                  className="w-12 h-12 rounded-full bg-white cursor-pointer flex items-center justify-center shadow-sm hover:shadow-md transition-all disabled:opacity-40"
                   disabled={!prevBtnEnabled}
                   aria-label="Previous testimonials"
                 >
@@ -146,7 +147,7 @@ export default function TestimonialsSection() {
                 </button>
                 <button
                   onClick={scrollNext}
-                  className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm hover:shadow-md transition-all disabled:opacity-40"
+                  className="w-12 h-12 rounded-full bg-white cursor-pointer flex items-center justify-center shadow-sm hover:shadow-md transition-all disabled:opacity-40"
                   disabled={!nextBtnEnabled}
                   aria-label="Next testimonials"
                 >
@@ -187,7 +188,7 @@ export default function TestimonialsSection() {
                             />
                           </div>
                           <div>
-                            <h3 className="font-semibold">{testimonial.name}</h3>
+                            <h3 className="font-semibold text-[#5c0c99] ">{testimonial.name}</h3>
                             <p className="text-sm text-gray-600">{testimonial.role}</p>
                           </div>
                         </div>
@@ -196,7 +197,7 @@ export default function TestimonialsSection() {
                             <Star key={i} className="w-5 h-5 fill-yellow-500 text-yellow-500" />
                           ))}
                         </div>
-                        <h4 className="font-semibold mb-2">{testimonial.title}</h4>
+                        <h4 className="font-semibold mb-2 text-gray-800">{testimonial.title}</h4>
                         <p className="text-gray-600">{testimonial.content}</p>
                       </motion.div>
                     </div>
@@ -209,7 +210,7 @@ export default function TestimonialsSection() {
                   onClick={() => router.push("/download")}
                   className="flex items-center gap-2 px-8 py-6 text-white text-lg font-semibold rounded-lg bg-[#5c0c99] hover:bg-purple-700 transition-colors"
                 >
-                  Join These Success Stories
+                  Download App
                   <ArrowRight className="h-5 w-5" />
                 </Button>
               </div>
